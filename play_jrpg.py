@@ -10,7 +10,14 @@ CHORDS = [
     [55, 59, 62, 67],  # G6
 ]
 
+# C major pentatonic
 MELODY_POOL = [72, 74, 76, 79, 81, 84]  # C5, D5, E5, G5, A5, C6
+# Full C Major (Diatonic)
+MELODY_POOL = [72, 74, 76, 77, 79, 81, 83, 84] #C 5, D5, E5, F5, G5, A5, B5, C6
+# Higher Sparkle / Music Box
+# MELODY_POOL = [84, 86, 88, 91, 93, 96] # C6, D6, E6, G6, A6, C7
+# Lydian / Floating JRPG	
+# MELODY_POOL = [72, 74, 76, 78, 79, 81, 83, 84] # C5, D5, E5, F#5, G5, A5, B5, C6
 
 
 def open_output():
