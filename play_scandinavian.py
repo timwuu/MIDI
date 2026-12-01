@@ -65,7 +65,7 @@ def stepwise_next(current: int, target_chord: dict, rng: random.Random) -> int:
     return candidate
 
 
-def generate_anglais_motif() -> list[tuple[float, float, int]]:
+def generate_anglais_motif_old() -> list[tuple[float, float, int]]:
     """
     4-bar Anglais template (16 beats):
     2-bar call (bars 0-1) + 2-bar response (bars 2-3) with brisk eighth/quarter dance rhythm.
@@ -79,6 +79,32 @@ def generate_anglais_motif() -> list[tuple[float, float, int]]:
         (12.0, 0.5, 3), (12.5, 0.5, 3), (13.0, 1.0, 3), (14.0, 2.0, 3),
     ]
     return call + response
+
+def generate_anglais_motif() -> list[tuple[float, float, int]]:
+    call = [
+        # Bar 0: Replaced beat 1.0 (dur 1.0) with two eighth notes (1.0 and 1.5)
+        (0.0, 0.5, 0), (0.5, 0.5, 0), (1.0, 0.5, 0), (1.5, 0.5, 0), 
+        (2.0, 0.25, 0), (2.25, 0.25, 0), (2.5, 0.5, 0), (3.0, 1.0, 0), # Added 16th-note run
+        # Bar 1
+        (4.0, 0.5, 1), (4.5, 0.5, 1), (5.0, 1.0, 1), (6.0, 0.5, 1), (6.5, 0.5, 1), (7.0, 1.0, 1),
+    ]
+    response = [
+        (8.0, 0.5, 2), (8.5, 0.5, 2), (9.0, 1.0, 2), (10.0, 0.5, 2), (10.5, 0.5, 2), (11.0, 1.0, 2),
+        (12.0, 0.5, 3), (12.5, 0.5, 3), (13.0, 1.0, 3), (14.0, 2.0, 3),
+    ]
+    return call + response
+
+def get_random_motif(rng: random.Random) -> list[tuple[float, float, int]]:
+    motif_a = generate_anglais_motif()  # Your original bouncy rhythm
+    
+    # Motif B: Syncopated / driving eighth-note feel
+    motif_b = [
+        (0.0, 0.5, 0), (0.5, 0.5, 0), (1.0, 0.5, 0), (1.5, 0.5, 0), (2.0, 1.0, 0), (3.0, 1.0, 0),
+        (4.0, 0.5, 1), (4.5, 1.0, 1), (5.5, 0.5, 1), (6.0, 1.0, 1), (7.0, 1.0, 1),
+        (8.0, 0.5, 2), (8.5, 0.5, 2), (9.0, 0.5, 2), (9.5, 0.5, 2), (10.0, 1.0, 2), (11.0, 1.0, 2),
+        (12.0, 1.0, 3), (13.0, 0.5, 3), (13.5, 0.5, 3), (14.0, 2.0, 3),
+    ]
+    return rng.choice([motif_a, motif_b])
 
 
 def choose_output_port(port_name: str | None = None):
@@ -104,7 +130,7 @@ def play_live(
     sec_per_beat = 60.0 / tempo_bpm
     beats_per_bar = 4.0
     phrase_beats = beats_per_bar * len(CHORDS)  # 16 beats = 4 bars
-    motif = generate_anglais_motif()
+    motif = get_random_motif(rng) # generate_anglais_motif()
 
     current_pitch = 69    # A4
     response_anchor = 65  # F4
